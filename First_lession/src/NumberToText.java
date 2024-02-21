@@ -4,16 +4,16 @@ public class NumberToText {
     public static void  main(String[] args){
         int number = Integer.parseInt(args[0]);
 
-//        if(number >= 100000) {
-//
-//
-//            if(number / 10000 >=100){
-//                writeNumber(number / 100000);
-//                writeNumber(number / 1000);}
-//
-//            number %= 100000;
-//
-//        }
+        if(number >= 100000) {
+
+
+            if(number / 10000 >=100){
+                writeNumber(number / 100000);
+                writeNumber(number / 1000);}
+
+            number %= 100000;
+
+        }
 
         if(number >= 10000) {
 
