@@ -3,9 +3,9 @@ import java.util.Random;
 
 public class Board {
     private static final BricksColor[] COLORS = {BricksColor.RED, BricksColor.YELLOW, BricksColor.BLUE};
-    private Brick[][] board;
-    private int rowCount;
-    private int columnCount;
+    private final Brick[][] board;
+    private final int rowCount;
+    private final int columnCount;
     private int start_index;
     private int end_index;
     private boolean shiftLeft = true;
@@ -49,7 +49,7 @@ public class Board {
         }
     }
 
-    //funktion wich remove group of bricks on players turn and if is needed move bricks
+    //function which remove group of bricks on players turn and if is needed to move bricks
     public void removeBrickGroup(int x, int y) {
         BricksColor color = board[x][y].getColor();
         removeNeighboursBricks(x, y, color);
@@ -58,7 +58,7 @@ public class Board {
 
     }
 
-    //funktion for deleting group of bricks
+    //function for deleting group of bricks
     private void removeNeighboursBricks(int x, int y, BricksColor color) {
 
         board[x][y].setState(BrickState.BROKEN);  //current brick will be broken
@@ -84,7 +84,7 @@ public class Board {
         }
     }
 
-    private void fallingBricks() {   //falling of ours bricks when under them is space(BROCKEN brick)
+    private void fallingBricks() {   //falling of ours bricks when under them is space(BROKEN brick)
 
         for (int i = board.length - 2; i >= 0; i--) {   // start before the last one line
             for (int j = 0; j < board[0].length; j++) {
@@ -105,7 +105,7 @@ public class Board {
 
 
 
-    //funktion for checking if all the column have only BROKEN bricks
+    //function for checking if all the column have only BROKEN bricks
     private boolean isColumnEmpty(int columnIndex) {
         for (int i = 0; i < board.length; i++) { //check only bottom brick because all upper bricks must fall
             if (board[i][columnIndex].getBrickState() != BrickState.BROKEN) {
@@ -115,7 +115,7 @@ public class Board {
         return true; // all column is empty(BROKEN)
     }
 
-    //Funktion for checking if shifted is needed
+    //Function for checking if shifted is needed
     private void shiftColumnsIfNeeded() {
         boolean columnsShifted;
 

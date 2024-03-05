@@ -7,12 +7,8 @@ import bricksbreaking.core.GameState;
 import java.util.Scanner;
 public class ConsoleUI {
 
-    public static final String ANSI_RESET = "\u001B[0m";
-    public static final String ANSI_RED_BACKGROUND = "\u001B[41m";
-    public static final String ANSI_BLUE_BACKGROUND = "\u001B[44m";
-    public static final String ANSI_YELLOW_BACKGROUND = "\u001B[43m";
     private final Board board;
-    private Scanner scanner = new Scanner(System.in);
+    private final Scanner scanner = new Scanner(System.in);
 
     public ConsoleUI(Board board) {
         this.board = board;
@@ -62,13 +58,13 @@ public class ConsoleUI {
                     // if brick isn't broken then we choose color to print with switch
                     switch (board.getBrick(i, j).getColor()) {
                         case RED:
-                            System.out.print("\u001B[41m   " + "\u001B[0m"); // Красный фон
+                            System.out.print("\u001B[41m   " + "\u001B[0m"); // Red brick
                             break;
                         case YELLOW:
-                            System.out.print("\u001B[43m   " + "\u001B[0m"); // Желтый фон
+                            System.out.print("\u001B[43m   " + "\u001B[0m"); // yellow brick
                             break;
                         case BLUE:
-                            System.out.print("\u001B[44m   " + "\u001B[0m"); // Синий фон
+                            System.out.print("\u001B[44m   " + "\u001B[0m"); // blue brick
                             break;
                         default:
                             System.out.print("   "); // space for default
