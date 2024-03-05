@@ -6,7 +6,9 @@ public class Board {
     private Brick[][] board;
     private int rowCount;
     private int columnCount;
-    private int columnCountCopy;
+    private int start_index;
+    private int end_index;
+    private boolean shiftLeft = true;
     private GameState state = GameState.PLAYING;
 
     public int getRowCount() {
@@ -31,7 +33,8 @@ public class Board {
         this.columnCount = columnCount;
         board = new Brick[rowCount][columnCount];
         generateBricks();
-        columnCountCopy = columnCount;
+        end_index = columnCount;
+        start_index=0;
     }
 
 
@@ -46,15 +49,16 @@ public class Board {
         }
     }
 
-
+    //funktion wich remove group of bricks on players turn and if is needed move bricks
     public void removeBrickGroup(int x, int y) {
         BricksColor color = board[x][y].getColor();
         removeNeighboursBricks(x, y, color);
         fallingBricks();
-        collapseColumnsIfNeeded();
+        shiftColumnsIfNeeded();
 
     }
 
+    //funktion for deleting group of bricks
     private void removeNeighboursBricks(int x, int y, BricksColor color) {
 
         board[x][y].setState(BrickState.BROKEN);  //current brick will be broken
@@ -80,7 +84,7 @@ public class Board {
         }
     }
 
-    private void fallingBricks() {   //falling of ours bricks when under them is space
+    private void fallingBricks() {   //falling of ours bricks when under them is space(BROCKEN brick)
 
         for (int i = board.length - 2; i >= 0; i--) {   // start before the last one line
             for (int j = 0; j < board[0].length; j++) {
@@ -101,60 +105,77 @@ public class Board {
 
 
 
-
+    //funktion for checking if all the column have only BROKEN bricks
     private boolean isColumnEmpty(int columnIndex) {
-        System.out.println("isColumnEmpty");
-        for (int i = 0; i < board.length; i++) {
+        for (int i = 0; i < board.length; i++) { //check only bottom brick because all upper bricks must fall
             if (board[i][columnIndex].getBrickState() != BrickState.BROKEN) {
-                return false; // Найден неразрушенный кирпич, колонка не пустая
+                return false; // exist not BROKEN bricks => not empty column
             }
         }
-        return true; // Вся колонка пустая
+        return true; // all column is empty(BROKEN)
     }
 
-
-    private void collapseColumnsIfNeeded() {
-        System.out.println("collapseColumnsIfNeeded");
+    //Funktion for checking if shifted is needed
+    private void shiftColumnsIfNeeded() {
         boolean columnsShifted;
+
         do {
-            columnsShifted = false; // Предполагаем, что сдвигов не будет
-            for (int j = 0; j < columnCountCopy; j++) { // Убираем "- 1" для проверки всех колонок, включая последнюю
-                if (isColumnEmpty(j)) {
-                    shiftColumnsLeft(j);
-                    columnsShifted = true; // Был выполнен сдвиг
-                    break; // Выходим из цикла, чтобы начать проверку сначала после каждого сдвига
+            columnsShifted = false;
+            for (int j = start_index; j < end_index; j++) { //looking only in diapason were are bricks
+                if (isColumnEmpty(j)) {//if [j] column is empty we shift our bricks(one time to the left side and one to the right side)
+                    if (shiftLeft) {
+                        shiftColumnsLeft(j);
+                        shiftLeft = false;
+                    } else {
+                        shiftColumnsRight(j);
+                        shiftLeft = true;
+                    }
+                    columnsShifted = true; // was shifting
+                    break;
                 }
             }
-        } while (columnsShifted); // Повторяем, пока есть сдвиги
+        } while (columnsShifted); // while there are ways to shift bricks
     }
+
 
 
     private void shiftColumnsLeft(int emptyColumnIndex) {
-        System.out.println("shiftColumnsLeft");
-        for (int j = emptyColumnIndex; j < columnCountCopy - 1; j++) {
+        // shifting all column which are on the right side from the empty column
+        for (int j = emptyColumnIndex; j < end_index - 1; j++) {
             for (int i = 0; i < board.length; i++) {
-                board[i][j] = board[i][j + 1]; // Сдвигаем колонку на одну позицию влево
+                board[i][j] = board[i][j + 1];
             }
         }
+        // after shifting we are deleting the last column
         for (int i = 0; i < board.length; i++) {
-            board[i][columnCountCopy - 1] = new Brick(BrickState.BROKEN); // Заполняем "последнюю" колонку пустыми кирпичами
+            board[i][end_index -1] = new Brick(BrickState.BROKEN);
         }
-        columnCountCopy--; // Уменьшаем счётчик колонок, так как одна "исчезла" после сдвига
+        end_index--; // decreasing end_index because we shift our bricks on 1 position left
+    }
+
+    private void shiftColumnsRight(int emptyColumnIndex) {
+        System.out.println("shiftColumnsRight");
+        // // shifting all column which are on the left side from the empty column
+        for (int j = emptyColumnIndex; j > start_index; j--) {
+            for (int i = 0; i < board.length; i++) {
+                board[i][j] = board[i][j - 1];
+            }
+        }
+        // after shifting we are deleting the first column
+        for (int i = 0; i < board.length; i++) {
+            board[i][start_index] = new Brick(BrickState.BROKEN);
+        }
+        start_index++; // increasing start_index because we shift our bricks on 1 position right
     }
 
 
-
     public boolean isBoardClean() {
-        for (int i = 0; i < columnCountCopy; i++) { // Используем columnCountCopy
+        for (int i = 0; i < columnCount; i++) {
             if (board[board.length - 1][i].getBrickState() == BrickState.INTACT) {
                 return false;
             }
         }
         return true;
     }
-
-
-
-
 
 }

@@ -24,6 +24,7 @@ public class ConsoleUI {
             input();
             print();
         } while (board.getGameState() == GameState.PLAYING);
+        //main loop
 
     }
 
@@ -37,56 +38,58 @@ public class ConsoleUI {
         //here will be Score lives_count
     }
 
+
+
     private void printBoard(){
-        System.out.print("   ");
-        for(int j = 0; j<board.getColumnCount();j++){
-            System.out.print(j+1 +" ");
-        }
+        printNumbers();//printing numbers on the top of our board
+
 
         System.out.println();
         for (int i = 0; i< board.getRowCount();i++){
-            System.out.print((i+1)+" |");
+            if (i < 9) {
+                System.out.print((i+1)+" |");//printing walls and numbers near them
+            }
+            else{
+                System.out.print((i+1)+"|");//printing walls and numbers near them
+            }
+
 
 
             for (int j = 0; j<board.getColumnCount();j++){
                 if (board.getBrick(i, j).getBrickState() == BrickState.BROKEN) {
-                    System.out.print("  "); // Пространство для "разбитых" кирпичей без изменения фона
+                    System.out.print("   "); // print space when brick is BROKEN
                 } else {
-                    // Для неразбитых кирпичей используем цвета фона
+                    // if brick isn't broken then we choose color to print with switch
                     switch (board.getBrick(i, j).getColor()) {
                         case RED:
-                            System.out.print("\u001B[41m  " + "\u001B[0m"); // Красный фон
+                            System.out.print("\u001B[41m   " + "\u001B[0m"); // Красный фон
                             break;
                         case YELLOW:
-                            System.out.print("\u001B[43m  " + "\u001B[0m"); // Желтый фон
+                            System.out.print("\u001B[43m   " + "\u001B[0m"); // Желтый фон
                             break;
                         case BLUE:
-                            System.out.print("\u001B[44m  " + "\u001B[0m"); // Синий фон
+                            System.out.print("\u001B[44m   " + "\u001B[0m"); // Синий фон
                             break;
-                        // Добавьте другие цвета по аналогии при необходимости
                         default:
-                            System.out.print("  "); // Если цвет не определен, выводим пространство без фона
+                            System.out.print("   "); // space for default
                             break;
                     }
                 }
 
             }
-            System.out.print("| "+(i+1));
+            System.out.print("| "+(i+1)); //printing walls and numbers near them
             System.out.println();
         }
-        System.out.print("   ");
-        for(int j = 0; j<board.getColumnCount();j++){
-            System.out.print((j+1) + " ");
-        }
+        printNumbers();//printing numbers on the bottom of our board
         System.out.println();
     }
 
     private void input(){
         System.out.println("Enter row: ");
         int row = scanner.nextInt();
-        row --;
+        row --;// decreasing input because indexes starts from 0
 
-        if(row<0 || row> board.getRowCount()-1){
+        if(row<0 || row> board.getRowCount()-1){//if diapason is wrong asking for another input
             System.out.println("Incorrect  input");
             input();
             return;
@@ -94,25 +97,37 @@ public class ConsoleUI {
 
         System.out.println("Enter column: ");
         int column = scanner.nextInt();
-        column--;
+        column--; // decreasing input because indexes starts from 0
 
-        if(column<0 || column> board.getRowCount()-1){
+        if(column<0 || column> board.getRowCount()-1){//if diapason is wrong asking for another input
             System.out.println("Incorrect input");
             input();
             return;
         }
+        //if on the coordinates is BROKEN brick the move isn't possible
         if(board.getBrick(row,column).getBrickState() == BrickState.BROKEN){
             System.out.println("Incorrect input");
         }
 
         board.removeBrickGroup(row,column);
-        if(board.isBoardClean()){
+        if(board.isBoardClean()){//if board is cleared than we make it full
             board.generateBricks();
         }
 
     }
 
+    private void printNumbers(){
+        System.out.print("   ");
+        for(int j = 0; j<board.getColumnCount();j++){//printing numbers on the top of our board
+            if(j< 9) {
+                System.out.print(j + 1 + "  ");
+            }
+            else{
+                System.out.print(j + 1 + " ");
+            }
+        }
 
+    }
 
 }
 
