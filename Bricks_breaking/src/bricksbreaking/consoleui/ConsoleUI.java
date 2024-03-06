@@ -67,28 +67,8 @@ public class ConsoleUI {
                 System.out.print((i+1)+"|");//printing walls and numbers near them
             }
 
-
-
             for (int j = 0; j<board.getColumnCount();j++){
-                if (board.getBrick(i, j).getBrickState() == BrickState.BROKEN) {
-                    System.out.print("   "); // print space when brick is BROKEN
-                } else {
-                    // if brick isn't broken then we choose color to print with switch
-                    switch (board.getBrick(i, j).getColor()) {
-                        case RED:
-                            System.out.print("\u001B[41m   " + "\u001B[0m"); // Red brick
-                            break;
-                        case YELLOW:
-                            System.out.print("\u001B[43m   " + "\u001B[0m"); // yellow brick
-                            break;
-                        case BLUE:
-                            System.out.print("\u001B[44m   " + "\u001B[0m"); // blue brick
-                            break;
-                        default:
-                            System.out.print("   "); // space for default
-                            break;
-                    }
-                }
+                printBrick(i,j);//print one brick with rigth color
 
             }
             System.out.print("| "+(i+1)); //printing walls and numbers near them
@@ -99,36 +79,49 @@ public class ConsoleUI {
     }
 
     private void input(){
-        System.out.println("Enter row: ");
-        int row = scanner.nextInt();
-        row --;// decreasing input because indexes starts from 0
+        System.out.println("Enter row and column separated by a space: ");
+        String input = scanner.nextLine(); // Reads the entire line
+        String[] parts = input.split(" "); // Splits the input string into parts
 
-        if(row<0 || row> board.getRowCount()-1){//if diapason is wrong asking for another input
-            System.out.println("Incorrect  input");
+        // Check if input format is correct
+        if(parts.length != 2) {
+            System.out.println("Incorrect input format. Please enter row and column separated by a space.");
             input();
             return;
         }
 
-        System.out.println("Enter column: ");
-        int column = scanner.nextInt();
-        column--; // decreasing input because indexes starts from 0
-
-        if(column<0 || column> board.getRowCount()-1){//if diapason is wrong asking for another input
-            System.out.println("Incorrect input");
+        int row, column;
+        try {
+            row = Integer.parseInt(parts[0]) - 1; // Parse row and adjust for 0-indexing
+            column = Integer.parseInt(parts[1]) - 1; // Parse column and adjust for 0-indexing
+        } catch(NumberFormatException e) {
+            System.out.println("Incorrect input. Please ensure you enter numbers.");
             input();
             return;
         }
-        //if on the coordinates is BROKEN brick the move isn't possible
-        if(board.getBrick(row,column).getBrickState() == BrickState.BROKEN){
-            System.out.println("Incorrect input");
+
+        // Check if the row and column are within the valid range
+        if(row < 0 || row >= board.getRowCount() || column < 0 || column >= board.getColumnCount()){
+            System.out.println("Incorrect input. The row or column is out of range.");
+            input();
+            return;
         }
 
-        board.removeBrickGroup(row,column);
-        if(board.isBoardClean()){//if board is cleared than we make it full
+        // Check if the selected brick is in a BROKEN state
+        if(board.getBrick(row, column).getBrickState() == BrickState.BROKEN){
+            System.out.println("Incorrect input. The selected brick is broken.");
+            input();
+            return;
+        }
+
+        board.removeBrickGroup(row, column);
+
+        if(board.isBoardClean()){ // Check if the board is cleared
+            System.out.println("The board is cleared, generating a new one...");
             board.generateBricks();
         }
-
     }
+
 
     private void printNumbers(){
         System.out.print("   ");
@@ -144,7 +137,7 @@ public class ConsoleUI {
     }
 
     public static int askForRowsCount() {
-        while (true) {
+        while (true) { //endless cycle while correct input wasn't wrote
             System.out.print("Enter row count in diapason <3-13>: ");
             try {
                 int row = scanner.nextInt();
@@ -161,7 +154,7 @@ public class ConsoleUI {
     }
 
     public static int askForColumnsCount() {
-        while (true) {
+        while (true) { //endless cycle while correct input wasn't wrote
             System.out.print("Enter column count in diapason <3-13>: ");
             try {
                 int column = scanner.nextInt();
@@ -173,6 +166,28 @@ public class ConsoleUI {
             } catch (InputMismatchException e) {
                 System.out.println("Incorrect input; please enter a valid integer.");
                 scanner.next(); // Consume the invalid input
+            }
+        }
+    }
+
+    private void printBrick(int i,int j){
+        if (board.getBrick(i, j).getBrickState() == BrickState.BROKEN) {
+            System.out.print("   "); // print space when brick is BROKEN
+        } else {
+            // if brick isn't broken then we choose color to print
+            switch (board.getBrick(i, j).getColor()) {
+                case RED:
+                    System.out.print("\u001B[41m   " + "\u001B[0m"); // Red brick
+                    break;
+                case YELLOW:
+                    System.out.print("\u001B[43m   " + "\u001B[0m"); // yellow brick
+                    break;
+                case BLUE:
+                    System.out.print("\u001B[44m   " + "\u001B[0m"); // blue brick
+                    break;
+                default:
+                    System.out.print("   "); // space for default
+                    break;
             }
         }
     }

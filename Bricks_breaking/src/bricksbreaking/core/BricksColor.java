@@ -4,5 +4,6 @@ public enum BricksColor {
     RED,
     BLUE,
     YELLOW,
+    NONE
 
 }

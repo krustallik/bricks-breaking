@@ -61,7 +61,7 @@ public class Board {
     //function for deleting group of bricks
     private void removeNeighboursBricks(int x, int y, BricksColor color) {
 
-        board[x][y].setState(BrickState.BROKEN);  //current brick will be broken
+        board[x][y] = new BrokenBrick();  //current brick will be broken
 
         // deleting upper brick
         if (x > 0 && board[x - 1][y].getColor() == color && board[x - 1][y].getBrickState() != BrickState.BROKEN) {
@@ -95,7 +95,7 @@ public class Board {
                     while (k < board.length && board[k][j].getBrickState() == BrickState.BROKEN) {   // if is possible to put brick down
                         // put brick on the bottom position
                         board[k][j] = board[k - 1][j];
-                        board[k - 1][j] = new Brick(BrickState.BROKEN);
+                        board[k - 1][j] = new BrokenBrick(); // Replace with BrokenBrick
                         k++;
                     }
                 }
@@ -140,32 +140,27 @@ public class Board {
 
 
     private void shiftColumnsLeft(int emptyColumnIndex) {
-        // shifting all column which are on the right side from the empty column
         for (int j = emptyColumnIndex; j < end_index - 1; j++) {
             for (int i = 0; i < board.length; i++) {
                 board[i][j] = board[i][j + 1];
             }
         }
-        // after shifting we are deleting the last column
         for (int i = 0; i < board.length; i++) {
-            board[i][end_index -1] = new Brick(BrickState.BROKEN);
+            board[i][end_index - 1] = new BrokenBrick(); // Fill with BrokenBrick
         }
-        end_index--; // decreasing end_index because we shift our bricks on 1 position left
+        end_index--;
     }
 
     private void shiftColumnsRight(int emptyColumnIndex) {
-        System.out.println("shiftColumnsRight");
-        // // shifting all column which are on the left side from the empty column
         for (int j = emptyColumnIndex; j > start_index; j--) {
             for (int i = 0; i < board.length; i++) {
                 board[i][j] = board[i][j - 1];
             }
         }
-        // after shifting we are deleting the first column
         for (int i = 0; i < board.length; i++) {
-            board[i][start_index] = new Brick(BrickState.BROKEN);
+            board[i][start_index] = new BrokenBrick(); // Fill with BrokenBrick
         }
-        start_index++; // increasing start_index because we shift our bricks on 1 position right
+        start_index++;
     }
 
 

@@ -11,8 +11,8 @@ public class Brick {
     public BrickState getBrickState(){
         return state;
     }
-    public void setState(BrickState state){
-        this.state = state;
+    protected void setStateBroken(){
+        this.state = BrickState.BROKEN;
     }
     public BricksColor getColor(){
         return color;
