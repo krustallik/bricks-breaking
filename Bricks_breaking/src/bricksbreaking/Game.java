@@ -6,9 +6,8 @@ import bricksbreaking.consoleui.ConsoleUI;
 public class Game {
     public static void main(String[] args) {
 
-
-
-        Board board = new Board(13, 13);
+        ConsoleUI.printRules();
+        Board board = new Board(ConsoleUI.askForRowsCount(), ConsoleUI.askForColumnsCount());
         ConsoleUI ui = new ConsoleUI(board);
         ui.play();
     }

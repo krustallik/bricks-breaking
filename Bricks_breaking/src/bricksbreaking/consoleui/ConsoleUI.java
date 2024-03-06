@@ -3,18 +3,20 @@ package bricksbreaking.consoleui;
 import bricksbreaking.core.Board;
 import bricksbreaking.core.BrickState;
 import bricksbreaking.core.GameState;
+import java.util.InputMismatchException;
 
 import java.util.Scanner;
 public class ConsoleUI {
 
     private final Board board;
-    private final Scanner scanner = new Scanner(System.in);
+    private static final Scanner scanner = new Scanner(System.in);
 
     public ConsoleUI(Board board) {
         this.board = board;
     }
 
     public void play(){
+
         print();
         do {
             input();
@@ -23,6 +25,22 @@ public class ConsoleUI {
         //main loop
 
     }
+
+    public static void printRules() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Instructions:");
+        System.out.println("Destroy all the bricks by entering coordinates of them in groups of the same colour.");
+        System.out.println("You need to use a magic wand if you want to remove a single brick.");
+        System.out.println("You have only 5 magic wands and after using the last one game will end.");
+        System.out.println("Press Enter to START...");
+
+        // Wait for the user to press Enter
+        scanner.nextLine();
+
+        System.out.println("Game started!");
+    }
+
 
     private void print() {
         printHeader();
@@ -123,6 +141,40 @@ public class ConsoleUI {
             }
         }
 
+    }
+
+    public static int askForRowsCount() {
+        while (true) {
+            System.out.print("Enter row count in diapason <3-13>: ");
+            try {
+                int row = scanner.nextInt();
+                if (row >= 3 && row <= 13) {
+                    return row;
+                } else {
+                    System.out.println("Incorrect input; please enter a number between 3 and 13.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Incorrect input; please enter a valid integer.");
+                scanner.next(); // Consume the invalid input
+            }
+        }
+    }
+
+    public static int askForColumnsCount() {
+        while (true) {
+            System.out.print("Enter column count in diapason <3-13>: ");
+            try {
+                int column = scanner.nextInt();
+                if (column >= 3 && column <= 13) {
+                    return column;
+                } else {
+                    System.out.println("Incorrect input; please enter a number between 3 and 13.");
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Incorrect input; please enter a valid integer.");
+                scanner.next(); // Consume the invalid input
+            }
+        }
     }
 
 }
