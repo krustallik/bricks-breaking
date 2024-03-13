@@ -3,9 +3,9 @@ package bricksbreaking.core;
 
 public class Brick {
     private BrickState state = BrickState.INTACT;
-    private BricksColor color;
-    public Brick(BrickState state){
-        this.state=state;
+    private BrickColor color;
+    public Brick(){
+        this.state=BrickState.INTACT;
     }
 
     public BrickState getBrickState(){
@@ -14,11 +14,19 @@ public class Brick {
     protected void setStateBroken(){
         this.state = BrickState.BROKEN;
     }
-    public BricksColor getColor(){
+    public BrickColor getColor(){
         return color;
     }
 
-    public Brick(BricksColor color){
+    public Brick(BrickColor color){
         this.color = color;
+    }
+
+    public void setColor(BrickColor color) {
+        this.color = color;
+    }
+
+    public void setBrickState(BrickState brickState) {
+        this.state = brickState;
     }
 }

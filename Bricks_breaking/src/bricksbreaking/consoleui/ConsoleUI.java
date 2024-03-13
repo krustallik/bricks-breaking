@@ -3,13 +3,18 @@ package bricksbreaking.consoleui;
 import bricksbreaking.core.Board;
 import bricksbreaking.core.BrickState;
 import bricksbreaking.core.GameState;
+import bricksbreaking.core.Player;
+
 import java.util.InputMismatchException;
 
 import java.util.Scanner;
 public class ConsoleUI {
 
+    private Player player = new Player(5);
     private final Board board;
     private static final Scanner scanner = new Scanner(System.in);
+
+
 
     public ConsoleUI(Board board) {
         this.board = board;
@@ -21,8 +26,11 @@ public class ConsoleUI {
         do {
             input();
             print();
+
         } while (board.getGameState() == GameState.PLAYING);
-        //main loop
+
+        System.out.println("You lose!");
+
 
     }
 
@@ -49,29 +57,26 @@ public class ConsoleUI {
 
     private void printHeader(){
         System.out.println("Game board:\n");
-        //here will be Score lives_count
+        System.out.println("Lives:" + player.getLives() + "\n");
     }
-
-
 
     private void printBoard(){
         printNumbers();//printing numbers on the top of our board
-
-
         System.out.println();
-        for (int i = 0; i< board.getRowCount();i++){
-            if (i < 9) {
-                System.out.print((i+1)+" |");//printing walls and numbers near them
+
+        for (int row = 0; row< board.getRowCount();row++){
+            if (row < 9) {
+                System.out.print((row+1)+" |");//printing walls and numbers near them
             }
             else{
-                System.out.print((i+1)+"|");//printing walls and numbers near them
+                System.out.print((row+1)+"|");//printing walls and numbers near them
             }
 
-            for (int j = 0; j<board.getColumnCount();j++){
-                printBrick(i,j);//print one brick with rigth color
+            for (int col = 0; col<board.getColumnCount();col++){
+                printBrick(row,col);//print one brick with rigth color
 
             }
-            System.out.print("| "+(i+1)); //printing walls and numbers near them
+            System.out.print("| "+(row+1)); //printing walls and numbers near them
             System.out.println();
         }
         printNumbers();//printing numbers on the bottom of our board
@@ -114,7 +119,13 @@ public class ConsoleUI {
             return;
         }
 
-        board.removeBrickGroup(row, column);
+        boolean temp = board.removeBrickGroup(row, column);
+        if(!temp){
+            player.setLives(player.getLives()-1);
+            if(player.getLives()==0){
+                board.setState(GameState.LOST);
+            }
+        }
 
         if(board.isBoardClean()){ // Check if the board is cleared
             System.out.println("The board is cleared, generating a new one...");
@@ -138,10 +149,10 @@ public class ConsoleUI {
 
     public static int askForRowsCount() {
         while (true) { //endless cycle while correct input wasn't wrote
-            System.out.print("Enter row count in diapason <3-13>: ");
+            System.out.print("Enter row count in diapason <4-13>: ");
             try {
                 int row = scanner.nextInt();
-                if (row >= 3 && row <= 13) {
+                if (row >= 4 && row <= 13) {
                     return row;
                 } else {
                     System.out.println("Incorrect input; please enter a number between 3 and 13.");
@@ -155,10 +166,10 @@ public class ConsoleUI {
 
     public static int askForColumnsCount() {
         while (true) { //endless cycle while correct input wasn't wrote
-            System.out.print("Enter column count in diapason <3-13>: ");
+            System.out.print("Enter column count in diapason <4-13>: ");
             try {
                 int column = scanner.nextInt();
-                if (column >= 3 && column <= 13) {
+                if (column >= 4 && column <= 13) {
                     return column;
                 } else {
                     System.out.println("Incorrect input; please enter a number between 3 and 13.");

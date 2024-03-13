@@ -1,6 +1,6 @@
 package bricksbreaking.core;
-import java.awt.Color;
-public enum BricksColor {
+
+public enum BrickColor {
     RED,
     BLUE,
     YELLOW,
