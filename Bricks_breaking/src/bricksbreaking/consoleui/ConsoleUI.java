@@ -14,55 +14,62 @@ import java.util.InputMismatchException;
 
 import java.util.List;
 import java.util.Scanner;
+// Main class for Console User Interface
 public class ConsoleUI {
 
-    private Player player = new Player(5);
+
+    // Board instance for the game
     private final Board board;
+    // Scanner for input from the console
     private static final Scanner scanner = new Scanner(System.in);
 
-
-
+    // Constructor initializing the board
     public ConsoleUI(Board board) {
         this.board = board;
     }
 
     public void play(){
 
+        // Services for handling scores, comments, and ratings
         ScoreService scoreService = new ScoreServiceJDBC();
         CommentService commentService = new CommentServiceJDBC();
         RatingService ratingService = new RatingServiceJDBC();
+
+        // Getting player's name and setting game name
         String playerName = getStringFromInput("Name");
         String gameName = "BricksBreaking";
 
+        // Game loop
         print();
         do {
             input();
             print();
-
         } while (board.getGameState() == GameState.PLAYING);
 
+        // When game is over
         System.out.println("You lose!"+ "\n");
         System.out.println("Your score is:" + board.getPoints() + "\n");
 
-        saveScore(playerName,gameName,scoreService);
+        // Saving the score in the database
+        saveScore(playerName, gameName, scoreService);
 
+        // End menu for additional actions
         int choice;
         while((choice = inputNumberForEndMenu()) != 0) {
-            showEndMenu(choice, playerName, gameName, scoreService, commentService,ratingService);
+            showEndMenu(choice, playerName, gameName, scoreService, commentService, ratingService);
         }
-
-
     }
 
+    // Method for getting an integer input for end menu options
     private int inputNumberForEndMenu(){
         int choice = 0;
         System.out.print("\n---------------------------------------");
         System.out.println("Choose menu option:");
-        System.out.println("0)Exit game");
-        System.out.println("1)Show top 10 score");
-        System.out.println("2)Write comment");
-        System.out.println("3)Show 10 last comments");
-        System.out.println("4)Set rating for game");
+        System.out.println("0) Exit game");
+        System.out.println("1) Show top 10 scores");
+        System.out.println("2) Write comment");
+        System.out.println("3) Show 10 last comments");
+        System.out.println("4) Set rating for game");
         System.out.println("5) Show average game rating");
         System.out.println("6) Show your rating for the game");
         System.out.println("---------------------------------------");
@@ -81,34 +88,32 @@ public class ConsoleUI {
         return choice;
     }
 
-    private void showEndMenu(int choice,String playerName,String gameName,ScoreService scoreService,CommentService commentService,RatingService ratingService){
+    // Handling choices from the end menu
+    private void showEndMenu(int choice, String playerName, String gameName, ScoreService scoreService, CommentService commentService, RatingService ratingService){
         switch (choice) {
-            case 1://just printing top10 score
-               printTop10Score(gameName,scoreService);
+            case 1: // Print top 10 scores
+                printTop10Score(gameName, scoreService);
                 break;
-            case 2://asking player for commenting and the adding this comment to database
-                Scanner scanner = new Scanner(System.in);
+            case 2: // Get a comment from the player and save it
                 String comment = getStringFromInput("Comment");
-
-                Comment comment1 = new Comment(playerName,gameName,comment,new Date());
+                Comment comment1 = new Comment(playerName, gameName, comment, new Date());
                 commentService.addComment(comment1);
-                System.out.println("Thank you for commenting the game!");
+                System.out.println("Thank you for commenting on the game!");
                 break;
-            case 3:
-                printComments(gameName,commentService);
-
+            case 3: // Print last 10 comments
+                printComments(gameName, commentService);
                 break;
-            case 4:
+            case 4: // Get a rating from the player and save it
                 int ratingValue = getInputRating();
                 Rating rating = new Rating(playerName, gameName, ratingValue, new Date());
                 ratingService.setRating(rating);
                 System.out.println("Thank you for rating the game!");
                 break;
-            case 5:
+            case 5: // Show average rating for the game
                 int averageRating = ratingService.getAverageRating(gameName);
                 System.out.println("Average rating for " + gameName + " is: " + averageRating);
                 break;
-            case 6:
+            case 6: // Show the player's rating for the game
                 int userRating = ratingService.getRating(gameName, playerName);
                 if(userRating == 0) {
                     System.out.println("You have not rated " + gameName + " yet.");
@@ -118,6 +123,7 @@ public class ConsoleUI {
                 break;
         }
     }
+    // Method to get a rating input from the player
     private int getInputRating() {
         int rating = 0;
         do {
@@ -171,8 +177,8 @@ public class ConsoleUI {
     }
 
     private void printHeader(){
-        System.out.println("Lives:" + player.getLives() + "\n");
-        System.out.println("Score:" + board.getPoints() + "\n");
+        System.out.println("Magic wands:" + board.getMagicWand());
+        System.out.println("Score:" + board.getPoints());
         System.out.println("Game board:\n");
     }
 
@@ -200,6 +206,7 @@ public class ConsoleUI {
     }
 
     private void input(){
+
         System.out.println("Enter row and column separated by a space: ");
         String input = scanner.nextLine(); // Reads the entire line
         String[] parts = input.split(" "); // Splits the input string into parts
@@ -237,8 +244,8 @@ public class ConsoleUI {
 
         boolean temp = board.removeBrickGroup(row, column);
         if(!temp){
-            player.setLives(player.getLives()-1);
-            if(player.getLives()==0){
+            board.setMagicWand(board.getMagicWand()-1);
+            if(board.getMagicWand()==0){
                 board.setState(GameState.LOST);
             }
         }

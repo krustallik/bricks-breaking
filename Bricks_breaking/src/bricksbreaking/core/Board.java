@@ -10,7 +10,16 @@ public class Board {
     private int end_index;
     private boolean shiftLeft = true;
     private int points = 0;
+    private int magicWand = 5;
     private GameState state = GameState.PLAYING;
+
+    public int getMagicWand() {
+        return magicWand;
+    }
+
+    public void setMagicWand(int magicWand) {
+        this.magicWand = magicWand;
+    }
 
     public int getPoints() {
         return points;
@@ -85,33 +94,28 @@ public class Board {
 
         board[row][col] = new BrokenBrick();  //current brick will be broken
         points +=10;
-        System.out.println("remove current");
 
         // deleting upper brick
         if (row > 0 && board[row - 1][col].getColor() == color && board[row - 1][col].getBrickState() != BrickState.BROKEN) {
             removeNeighboursBricks(row - 1, col, color);
-            System.out.println("remove up");
             removed = true;
         }
 
         // deleting bottom brick
         if (row < board.length - 1 && board[row + 1][col].getColor() == color && board[row + 1][col].getBrickState() != BrickState.BROKEN) {
             removeNeighboursBricks(row + 1, col, color);
-            System.out.println("remove down");
             removed = true;
         }
 
         // deleting left brick
         if (col > 0 && board[row][col - 1].getColor() == color && board[row][col - 1].getBrickState() != BrickState.BROKEN) {
             removeNeighboursBricks(row, col - 1, color);
-            System.out.println("remove left");
             removed = true;
         }
 
         // deleting bottom right
         if (col < board[0].length - 1 && board[row][col + 1].getColor() == color && board[row][col + 1].getBrickState() != BrickState.BROKEN) {
             removeNeighboursBricks(row, col + 1, color);
-            System.out.println("remove right");
             removed = true;
         }
 
@@ -131,7 +135,6 @@ public class Board {
                         board[bottomRow][col] = board[bottomRow - 1][col];
                         board[bottomRow - 1][col] = new BrokenBrick(); // Replace with BrokenBrick
                         bottomRow++;
-                        System.out.println("falling");
                     }
                 }
 
