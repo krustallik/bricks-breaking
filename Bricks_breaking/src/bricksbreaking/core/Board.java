@@ -9,7 +9,16 @@ public class Board {
     private int start_index;
     private int end_index;
     private boolean shiftLeft = true;
+    private int points = 0;
     private GameState state = GameState.PLAYING;
+
+    public int getPoints() {
+        return points;
+    }
+
+    public void setPoints(int points) {
+        this.points = points;
+    }
 
     public int getRowCount() {
         return rowCount;
@@ -75,6 +84,7 @@ public class Board {
         boolean removed = false;
 
         board[row][col] = new BrokenBrick();  //current brick will be broken
+        points +=10;
         System.out.println("remove current");
 
         // deleting upper brick

@@ -4,9 +4,15 @@ import bricksbreaking.core.Board;
 import bricksbreaking.core.BrickState;
 import bricksbreaking.core.GameState;
 import bricksbreaking.core.Player;
+import bricksbreaking.entity.Comment;
+import bricksbreaking.entity.Rating;
+import bricksbreaking.entity.Score;
+import bricksbreaking.service.*;
 
+import java.util.Date;
 import java.util.InputMismatchException;
 
+import java.util.List;
 import java.util.Scanner;
 public class ConsoleUI {
 
@@ -22,6 +28,12 @@ public class ConsoleUI {
 
     public void play(){
 
+        ScoreService scoreService = new ScoreServiceJDBC();
+        CommentService commentService = new CommentServiceJDBC();
+        RatingService ratingService = new RatingServiceJDBC();
+        String playerName = getStringFromInput("Name");
+        String gameName = "BricksBreaking";
+
         print();
         do {
             input();
@@ -29,25 +41,128 @@ public class ConsoleUI {
 
         } while (board.getGameState() == GameState.PLAYING);
 
-        System.out.println("You lose!");
+        System.out.println("You lose!"+ "\n");
+        System.out.println("Your score is:" + board.getPoints() + "\n");
+
+        saveScore(playerName,gameName,scoreService);
+
+        int choice;
+        while((choice = inputNumberForEndMenu()) != 0) {
+            showEndMenu(choice, playerName, gameName, scoreService, commentService,ratingService);
+        }
 
 
     }
 
-    public static void printRules() {
-        Scanner scanner = new Scanner(System.in);
+    private int inputNumberForEndMenu(){
+        int choice = 0;
+        System.out.print("\n---------------------------------------");
+        System.out.println("Choose menu option:");
+        System.out.println("0)Exit game");
+        System.out.println("1)Show top 10 score");
+        System.out.println("2)Write comment");
+        System.out.println("3)Show 10 last comments");
+        System.out.println("4)Set rating for game");
+        System.out.println("5) Show average game rating");
+        System.out.println("6) Show your rating for the game");
+        System.out.println("---------------------------------------");
+        do {
+            while (!scanner.hasNextInt()) {
+                System.out.println("That's not a number!");
+                scanner.next();
+                System.out.println("Enter a number (0-6):");
+            }
+            choice = scanner.nextInt();
+            if (choice < 0 || choice > 6) {
+                System.out.println("Please enter a valid number between 0 and 6.");
+            }
+        } while (choice < 0 || choice > 6);
 
-        System.out.println("Instructions:");
-        System.out.println("Destroy all the bricks by entering coordinates of them in groups of the same colour.");
-        System.out.println("You need to use a magic wand if you want to remove a single brick.");
-        System.out.println("You have only 5 magic wands and after using the last one game will end.");
-        System.out.println("Press Enter to START...");
-
-        // Wait for the user to press Enter
-        scanner.nextLine();
-
-        System.out.println("Game started!");
+        return choice;
     }
+
+    private void showEndMenu(int choice,String playerName,String gameName,ScoreService scoreService,CommentService commentService,RatingService ratingService){
+        switch (choice) {
+            case 1://just printing top10 score
+               printTop10Score(gameName,scoreService);
+                break;
+            case 2://asking player for commenting and the adding this comment to database
+                Scanner scanner = new Scanner(System.in);
+                String comment = getStringFromInput("Comment");
+
+                Comment comment1 = new Comment(playerName,gameName,comment,new Date());
+                commentService.addComment(comment1);
+                System.out.println("Thank you for commenting the game!");
+                break;
+            case 3:
+                printComments(gameName,commentService);
+
+                break;
+            case 4:
+                int ratingValue = getInputRating();
+                Rating rating = new Rating(playerName, gameName, ratingValue, new Date());
+                ratingService.setRating(rating);
+                System.out.println("Thank you for rating the game!");
+                break;
+            case 5:
+                int averageRating = ratingService.getAverageRating(gameName);
+                System.out.println("Average rating for " + gameName + " is: " + averageRating);
+                break;
+            case 6:
+                int userRating = ratingService.getRating(gameName, playerName);
+                if(userRating == 0) {
+                    System.out.println("You have not rated " + gameName + " yet.");
+                } else {
+                    System.out.println("Your rating for " + gameName + " is: " + userRating);
+                }
+                break;
+        }
+    }
+    private int getInputRating() {
+        int rating = 0;
+        do {
+            System.out.println("Enter your rating (1-5): ");
+            while (!scanner.hasNextInt()) {
+                System.out.println("That's not a number!");
+                scanner.next();
+                System.out.println("Enter a number (1-5):");
+            }
+            rating = scanner.nextInt();
+            if (rating < 1 || rating > 5) {
+                System.out.println("Rating must be between 1 and 5.");
+            }
+        } while (rating < 1 || rating > 5);
+        return rating;
+    }
+
+
+    private void printComments(String gameName, CommentService commentService){
+        System.out.println("10 last comments "+gameName+":");
+        List<Comment> comments = commentService.getComments(gameName);
+        for (Comment comment : comments) {
+            System.out.println("Player: " + comment.getPlayer() + ", Comment: " + comment.getComment() + ", Date: " + comment.getCommentedOn());
+        }
+    }
+
+    private void saveScore(String playerName,String gameName,ScoreService scoreService){
+        try {
+            Score score = new Score(playerName, gameName, board.getPoints(), new Date()); // Vytvoríme nový objekt Score
+            scoreService.addScore(score); // Uložíme skóre do databázy
+            System.out.println("Score saved successfully.");
+        } catch (GameStudioException e) {
+            System.err.println("Failed to save score: " + e.getMessage());
+        }
+
+    }
+    private void printTop10Score(String gameName,ScoreService scoreService){
+        System.out.println("Top 10 Scores for "+gameName+":");
+        List<Score> topScores = scoreService.getTopScores(gameName);
+        for (Score topScore : topScores) {
+            System.out.println("Player: " + topScore.getPlayer() + ", Score: " + topScore.getPoints() + ", Date: " + topScore.getPlayedAt());
+        }
+    }
+
+
 
 
     private void print() {
@@ -56,8 +171,9 @@ public class ConsoleUI {
     }
 
     private void printHeader(){
-        System.out.println("Game board:\n");
         System.out.println("Lives:" + player.getLives() + "\n");
+        System.out.println("Score:" + board.getPoints() + "\n");
+        System.out.println("Game board:\n");
     }
 
     private void printBoard(){
@@ -201,6 +317,34 @@ public class ConsoleUI {
                     break;
             }
         }
+    }
+
+    private String getStringFromInput(String name) {
+        Scanner scanner = new Scanner(System.in);
+        String inputString = "";
+        System.out.println("Enter your "+ name +':');
+        while(inputString.isEmpty()) {
+            inputString = scanner.nextLine();
+            if (inputString.isEmpty()) {
+                System.out.println(name+"cannot be empty. Please enter your "+name + ':');
+            }
+        }
+        return inputString;
+    }
+
+    public static void printRules() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Instructions:");
+        System.out.println("Destroy all the bricks by entering coordinates of them in groups of the same colour.");
+        System.out.println("You need to use a magic wand if you want to remove a single brick.");
+        System.out.println("You have only 5 magic wands and after using the last one game will end.");
+        System.out.println("Press Enter to START...");
+
+        // Wait for the user to press Enter
+        scanner.nextLine();
+
+        System.out.println("Game started!");
     }
 
 }
