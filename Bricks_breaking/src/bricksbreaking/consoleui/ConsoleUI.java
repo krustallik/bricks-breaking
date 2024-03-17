@@ -3,7 +3,6 @@ package bricksbreaking.consoleui;
 import bricksbreaking.core.Board;
 import bricksbreaking.core.BrickState;
 import bricksbreaking.core.GameState;
-import bricksbreaking.core.Player;
 import bricksbreaking.entity.Comment;
 import bricksbreaking.entity.Rating;
 import bricksbreaking.entity.Score;
