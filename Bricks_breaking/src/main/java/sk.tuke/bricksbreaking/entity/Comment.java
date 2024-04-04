@@ -1,4 +1,4 @@
-package bricksbreaking.entity;
+package sk.tuke.bricksbreaking.entity;
 
 import java.util.Date;
 

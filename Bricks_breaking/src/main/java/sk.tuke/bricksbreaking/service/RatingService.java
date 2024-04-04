@@ -1,6 +1,6 @@
-package bricksbreaking.service;
+package sk.tuke.bricksbreaking.service;
 
-import bricksbreaking.entity.Rating;
+import sk.tuke.bricksbreaking.entity.Rating;
 
 public interface RatingService {
 

@@ -1,4 +1,4 @@
-package bricksbreaking.core;
+package sk.tuke.bricksbreaking.core;
 import java.util.Random;
 
 public class Board {

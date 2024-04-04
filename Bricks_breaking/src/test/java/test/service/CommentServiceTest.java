@@ -1,8 +1,8 @@
 package test.service;
 
-import bricksbreaking.entity.Comment;
-import bricksbreaking.service.CommentService;
-import bricksbreaking.service.CommentServiceJDBC;
+import sk.tuke.bricksbreaking.entity.Comment;
+import sk.tuke.bricksbreaking.service.CommentService;
+import sk.tuke.bricksbreaking.service.CommentServiceJDBC;
 import org.junit.jupiter.api.Test;
 import java.util.Date;
 import static org.junit.jupiter.api.Assertions.assertEquals;

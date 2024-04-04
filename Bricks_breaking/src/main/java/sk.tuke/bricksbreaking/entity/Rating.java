@@ -1,21 +1,22 @@
-package bricksbreaking.entity;
+package sk.tuke.bricksbreaking.entity;
 
 import java.util.Date;
 
-public class Score {
+public class Rating {
+
     private String player;
 
     private String game;
 
-    private int points;
+    private int rating;
 
-    private Date playedAt;
+    private Date ratedOn;
 
-    public Score(String player, String game, int points, Date playedAt) {
+    public Rating(String player, String game, int rating, Date ratedOn) {
         this.player = player;
         this.game = game;
-        this.points = points;
-        this.playedAt = playedAt;
+        this.rating = rating;
+        this.ratedOn = ratedOn;
     }
 
     public String getPlayer() {
@@ -34,20 +35,20 @@ public class Score {
         this.game = game;
     }
 
-    public int getPoints() {
-        return points;
+    public int getRating() {
+        return rating;
     }
 
-    public void setPoints(int points) {
-        this.points = points;
+    public void setRating(int rating) {
+        this.rating = rating;
     }
 
-    public Date getPlayedAt() {
-        return playedAt;
+    public Date getRatedOn() {
+        return ratedOn;
     }
 
-    public void setPlayedAt(Date playedAt) {
-        this.playedAt = playedAt;
+    public void setRatedOn(Date ratedOn) {
+        this.ratedOn = ratedOn;
     }
 
     @Override
@@ -55,10 +56,8 @@ public class Score {
         return "Score{" +
                 "player='" + player + '\'' +
                 ", game='" + game + '\'' +
-                ", points=" + points +
-                ", playedAt=" + playedAt +
+                ", rating=" + rating +
+                ", ratedOn=" + ratedOn +
                 '}';
     }
 }
-
-

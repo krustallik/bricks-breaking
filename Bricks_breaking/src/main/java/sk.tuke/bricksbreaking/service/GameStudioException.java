@@ -1,4 +1,4 @@
-package bricksbreaking.service;
+package sk.tuke.bricksbreaking.service;
 
 public class GameStudioException extends RuntimeException {
     public GameStudioException() {

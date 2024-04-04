@@ -1,4 +1,4 @@
-package bricksbreaking.core;
+package sk.tuke.bricksbreaking.core;
 
 public class BrokenBrick extends Brick {
     public BrokenBrick() {

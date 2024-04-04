@@ -1,6 +1,6 @@
-package bricksbreaking.service;
+package sk.tuke.bricksbreaking.service;
 
-import bricksbreaking.entity.Comment;
+import sk.tuke.bricksbreaking.entity.Comment;
 
 import java.util.List;
 
