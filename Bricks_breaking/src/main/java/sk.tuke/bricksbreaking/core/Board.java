@@ -10,7 +10,7 @@ public class Board {
     private int end_index;
     private boolean shiftLeft = true;
     private int points = 0;
-    private int magicWand = 5;
+    private int magicWand = 1;
     private GameState state = GameState.PLAYING;
 
     public int getMagicWand() {

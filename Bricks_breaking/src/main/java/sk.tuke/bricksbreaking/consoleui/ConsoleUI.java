@@ -1,5 +1,6 @@
 package sk.tuke.bricksbreaking.consoleui;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import sk.tuke.bricksbreaking.core.Board;
 import sk.tuke.bricksbreaking.core.BrickState;
 import sk.tuke.bricksbreaking.core.GameState;
@@ -27,6 +28,13 @@ public class ConsoleUI {
     private final Board board;
     // Scanner for input from the console
     private static final Scanner scanner = new Scanner(System.in);
+    // Services for handling scores, comments, and ratings
+    @Autowired
+    private ScoreService scoreService;
+    @Autowired
+    private CommentService commentService;
+    @Autowired
+    private RatingService ratingService;
 
     // Constructor initializing the board
     public ConsoleUI(Board board) {
@@ -35,10 +43,7 @@ public class ConsoleUI {
 
     public void play(){
 
-        // Services for handling scores, comments, and ratings
-        ScoreService scoreService = new ScoreServiceJDBC();
-        CommentService commentService = new CommentServiceJDBC();
-        RatingService ratingService = new RatingServiceJDBC();
+
 
         // Getting player's name and setting game name
         String playerName = getStringFromInput("Name");

@@ -1,9 +1,14 @@
 package sk.tuke.bricksbreaking.entity;
 
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.Id;
 import java.util.Date;
-
+@Entity
 public class Comment {
-
+    @Id
+    @GeneratedValue
+    private int ident;
     private String player;
 
     private String game;
@@ -17,6 +22,10 @@ public class Comment {
         this.game = game;
         this.comment = comment;
         this.commentedOn = commentedOn;
+    }
+
+    public Comment() {
+
     }
 
     public String getPlayer() {
