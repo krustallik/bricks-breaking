@@ -1,8 +1,8 @@
 package test.service;
 
-import sk.tuke.bricksbreaking.entity.Score;
-import sk.tuke.bricksbreaking.service.ScoreService;
-import sk.tuke.bricksbreaking.service.ScoreServiceJDBC;
+import sk.tuke.gamestudio.entity.Score;
+import sk.tuke.gamestudio.service.ScoreService;
+import sk.tuke.gamestudio.service.ScoreServiceJDBC;
 import org.junit.jupiter.api.Test;
 
 import java.util.Date;

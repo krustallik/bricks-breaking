@@ -1,30 +1,30 @@
-package sk.tuke.bricksbreaking.entity;
+package sk.tuke.gamestudio.entity;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
 import java.util.Date;
 @Entity
-public class Comment {
+public class Rating {
     @Id
     @GeneratedValue
-    private int ident;
+    private int ratingId;
     private String player;
 
     private String game;
 
-    private String comment;
+    private int rating;
 
-    private Date commentedOn;
+    private Date ratedOn;
 
-    public Comment(String player, String game, String comment, Date commentedOn) {
+    public Rating(String player, String game, int rating, Date ratedOn) {
         this.player = player;
         this.game = game;
-        this.comment = comment;
-        this.commentedOn = commentedOn;
+        this.rating = rating;
+        this.ratedOn = ratedOn;
     }
 
-    public Comment() {
+    public Rating() {
 
     }
 
@@ -44,20 +44,20 @@ public class Comment {
         this.game = game;
     }
 
-    public String getComment() {
-        return comment;
+    public int getRating() {
+        return rating;
     }
 
-    public void setComment(String comment) {
-        this.comment = comment;
+    public void setRating(int rating) {
+        this.rating = rating;
     }
 
-    public Date getCommentedOn() {
-        return commentedOn;
+    public Date getRatedOn() {
+        return ratedOn;
     }
 
-    public void setCommentedOn(Date commentedOn) {
-        this.commentedOn = commentedOn;
+    public void setRatedOn(Date ratedOn) {
+        this.ratedOn = ratedOn;
     }
 
     @Override
@@ -65,8 +65,8 @@ public class Comment {
         return "Score{" +
                 "player='" + player + '\'' +
                 ", game='" + game + '\'' +
-                ", comment=" + comment +
-                ", commented on=" + commentedOn +
+                ", rating=" + rating +
+                ", ratedOn=" + ratedOn +
                 '}';
     }
 }

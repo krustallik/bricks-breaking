@@ -1,7 +1,6 @@
-package sk.tuke.bricksbreaking.service;
+package sk.tuke.gamestudio.service;
 
-import sk.tuke.bricksbreaking.entity.Comment;
-import sk.tuke.bricksbreaking.entity.Score;
+import sk.tuke.gamestudio.entity.Comment;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;

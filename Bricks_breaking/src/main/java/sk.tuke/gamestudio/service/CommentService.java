@@ -1,6 +1,6 @@
-package sk.tuke.bricksbreaking.service;
+package sk.tuke.gamestudio.service;
 
-import sk.tuke.bricksbreaking.entity.Comment;
+import sk.tuke.gamestudio.entity.Comment;
 
 import java.util.List;
 

@@ -1,12 +1,12 @@
 package test.core;
 
-import sk.tuke.bricksbreaking.core.Board;
-import sk.tuke.bricksbreaking.core.BrickState;
-import sk.tuke.bricksbreaking.core.BrickColor;
+import sk.tuke.gamestudio.core.Board;
+import sk.tuke.gamestudio.core.BrickState;
+import sk.tuke.gamestudio.core.BrickColor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import static sk.tuke.bricksbreaking.core.BrickColor.*;
+import static sk.tuke.gamestudio.core.BrickColor.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 

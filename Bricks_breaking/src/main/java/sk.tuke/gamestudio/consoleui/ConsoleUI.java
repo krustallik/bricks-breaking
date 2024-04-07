@@ -1,19 +1,16 @@
-package sk.tuke.bricksbreaking.consoleui;
+package sk.tuke.gamestudio.consoleui;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import sk.tuke.bricksbreaking.core.Board;
-import sk.tuke.bricksbreaking.core.BrickState;
-import sk.tuke.bricksbreaking.core.GameState;
-import sk.tuke.bricksbreaking.entity.Comment;
-import sk.tuke.bricksbreaking.entity.Rating;
-import sk.tuke.bricksbreaking.entity.Score;
-import sk.tuke.bricksbreaking.service.CommentService;
-import sk.tuke.bricksbreaking.service.CommentServiceJDBC;
-import sk.tuke.bricksbreaking.service.GameStudioException;
-import sk.tuke.bricksbreaking.service.RatingService;
-import sk.tuke.bricksbreaking.service.RatingServiceJDBC;
-import sk.tuke.bricksbreaking.service.ScoreService;
-import sk.tuke.bricksbreaking.service.ScoreServiceJDBC;
+import sk.tuke.gamestudio.core.Board;
+import sk.tuke.gamestudio.core.BrickState;
+import sk.tuke.gamestudio.core.GameState;
+import sk.tuke.gamestudio.entity.Comment;
+import sk.tuke.gamestudio.entity.Rating;
+import sk.tuke.gamestudio.entity.Score;
+import sk.tuke.gamestudio.service.CommentService;
+import sk.tuke.gamestudio.service.GameStudioException;
+import sk.tuke.gamestudio.service.RatingService;
+import sk.tuke.gamestudio.service.ScoreService;
 
 import java.util.Date;
 import java.util.InputMismatchException;

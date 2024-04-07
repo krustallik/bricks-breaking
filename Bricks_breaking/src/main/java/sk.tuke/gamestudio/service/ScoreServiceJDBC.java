@@ -1,6 +1,6 @@
-package sk.tuke.bricksbreaking.service;
+package sk.tuke.gamestudio.service;
 
-import sk.tuke.bricksbreaking.entity.Score;
+import sk.tuke.gamestudio.entity.Score;
 
 import java.sql.DriverManager;
 import java.sql.SQLException;

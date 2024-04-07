@@ -1,8 +1,8 @@
 package test.service;
 
-import sk.tuke.bricksbreaking.entity.Rating;
-import sk.tuke.bricksbreaking.service.RatingService;
-import sk.tuke.bricksbreaking.service.RatingServiceJDBC;
+import sk.tuke.gamestudio.entity.Rating;
+import sk.tuke.gamestudio.service.RatingService;
+import sk.tuke.gamestudio.service.RatingServiceJDBC;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

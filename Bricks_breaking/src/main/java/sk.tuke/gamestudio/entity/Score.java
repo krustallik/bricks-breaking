@@ -1,4 +1,4 @@
-package sk.tuke.bricksbreaking.entity;
+package sk.tuke.gamestudio.entity;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;

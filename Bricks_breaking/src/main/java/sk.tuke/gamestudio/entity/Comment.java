@@ -1,31 +1,30 @@
-package sk.tuke.bricksbreaking.entity;
+package sk.tuke.gamestudio.entity;
 
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
-import javax.transaction.Transactional;
 import java.util.Date;
 @Entity
-public class Rating {
+public class Comment {
     @Id
     @GeneratedValue
-    private int ratingId;
+    private int ident;
     private String player;
 
     private String game;
 
-    private int rating;
+    private String comment;
 
-    private Date ratedOn;
+    private Date commentedOn;
 
-    public Rating(String player, String game, int rating, Date ratedOn) {
+    public Comment(String player, String game, String comment, Date commentedOn) {
         this.player = player;
         this.game = game;
-        this.rating = rating;
-        this.ratedOn = ratedOn;
+        this.comment = comment;
+        this.commentedOn = commentedOn;
     }
 
-    public Rating() {
+    public Comment() {
 
     }
 
@@ -45,20 +44,20 @@ public class Rating {
         this.game = game;
     }
 
-    public int getRating() {
-        return rating;
+    public String getComment() {
+        return comment;
     }
 
-    public void setRating(int rating) {
-        this.rating = rating;
+    public void setComment(String comment) {
+        this.comment = comment;
     }
 
-    public Date getRatedOn() {
-        return ratedOn;
+    public Date getCommentedOn() {
+        return commentedOn;
     }
 
-    public void setRatedOn(Date ratedOn) {
-        this.ratedOn = ratedOn;
+    public void setCommentedOn(Date commentedOn) {
+        this.commentedOn = commentedOn;
     }
 
     @Override
@@ -66,8 +65,8 @@ public class Rating {
         return "Score{" +
                 "player='" + player + '\'' +
                 ", game='" + game + '\'' +
-                ", rating=" + rating +
-                ", ratedOn=" + ratedOn +
+                ", comment=" + comment +
+                ", commented on=" + commentedOn +
                 '}';
     }
 }
