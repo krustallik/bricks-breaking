@@ -1,4 +1,4 @@
-package test.service;
+package sk.tuke.service;
 
 import sk.tuke.gamestudio.entity.Comment;
 import sk.tuke.gamestudio.service.CommentService;

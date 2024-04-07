@@ -1,4 +1,4 @@
-package test.core;
+package sk.tuke.core;
 
 import sk.tuke.gamestudio.core.Board;
 import sk.tuke.gamestudio.core.BrickState;

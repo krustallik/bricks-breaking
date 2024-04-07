@@ -1,4 +1,4 @@
-package test.service;
+package sk.tuke.service;
 
 import sk.tuke.gamestudio.entity.Rating;
 import sk.tuke.gamestudio.service.RatingService;
