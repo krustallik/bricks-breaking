@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gamestudio</title>
+    <link rel="stylesheet" href="/css/stylesheet.css"/>
+</head>
+<body>
+
+<h1>BricksBreaking</h1>
+<a href="/BricksBreaking/new">New game</a><br>
+<div th:if="${gameLost}">
+    <h2>You lose with score: <span th:text="${finalScore}"></span></h2>
+    <a href="/BricksBreaking/new">Play Again</a>
+</div>
+
+<div style='text-align: center; margin: 20px;'>
+    <h2>Magic Wands Left: <span th:text="${magicWands}"></span></h2>
+    <h2>Score: <span th:text="${score}"></span></h2>
+</div>
+
+<span th:utext="${@bricksController.getHtmlBoard()}"></span>
+
+</body>
+</html>

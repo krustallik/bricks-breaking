@@ -3,6 +3,8 @@ package sk.tuke.gamestudio.entity;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+import javax.validation.constraints.Max;
+import javax.validation.constraints.Min;
 import java.util.Date;
 @Entity
 public class Rating {
@@ -12,7 +14,8 @@ public class Rating {
     private String player;
 
     private String game;
-
+    @Min(1)
+    @Max(5)
     private int rating;
 
     private Date ratedOn;

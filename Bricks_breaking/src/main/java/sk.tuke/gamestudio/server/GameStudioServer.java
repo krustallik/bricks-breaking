@@ -9,12 +9,7 @@ import org.springframework.boot.autoconfigure.domain.EntityScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import sk.tuke.gamestudio.service.CommentService;
-import sk.tuke.gamestudio.service.CommentServiceJPA;
-import sk.tuke.gamestudio.service.RatingService;
-import sk.tuke.gamestudio.service.RatingServiceJPA;
-import sk.tuke.gamestudio.service.ScoreService;
-import sk.tuke.gamestudio.service.ScoreServiceJPA;
+import sk.tuke.gamestudio.service.*;
 
 import javax.persistence.Entity;
 
@@ -38,6 +33,10 @@ public class GameStudioServer {
     @Bean
     public RatingService ratingService(){
         return new RatingServiceJPA();
+    }
+    @Bean
+    UserService userService(){
+        return new UserServiceJPA();
     }
 }
 

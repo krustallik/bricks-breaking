@@ -1,0 +1,160 @@
+:root {
+    --body-bg-color: #6a11cb;  /* Dark purple background for overall body */
+    --text-color: #ffffff;     /* White text color for better contrast */
+    --container-bg: #f4f4f4;   /* Light gray background for containers */
+    --button-bg: #4CAF50;      /* Green background for buttons */
+    --button-bg-hover: #45a049;/* Dark green on button hover */
+    --link-color: yellowgreen; /* Green color for links */
+    --link-hover: yellow;      /* Bright yellow on link hover */
+}
+
+body {
+    background-color: var(--body-bg-color);
+    color: var(--text-color);
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+h1, h2, h3, a, li ,span  { /* Apply white color to all headings, links, and list items */
+    color: black;
+}
+
+
+h1 {
+    font-family: Arial, "Arial CE", "Helvetica CE", sans-serif;
+    font-size:  28px;
+    font-weight: bold;
+    margin: 0px;
+    padding: 0px;
+    color: yellowgreen;
+}
+
+h2 {
+    font-family: Arial, "Arial CE", "Helvetica CE", sans-serif;
+    font-size:  16px;
+    font-weight: bold;
+    margin: 0px;
+    padding: 0px;
+    color: orange;
+}
+
+a:link, a:visited {
+    color: yellowgreen;
+    font-weight : bold;
+    text-decoration: none;
+}
+
+a:link:hover, a:visited:hover  {
+    color: yellow;
+    font-weight : bold;
+    text-decoration : underline;
+}
+
+table {
+    border-collapse: collapse;
+    border: none;
+}
+
+td {
+    padding: 0;
+}
+
+.container {
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    width: 100%; /* Full width of the container */
+}
+
+li {
+    padding: 5px 0;
+    border-bottom: 1px solid #ccc; /* Visual separation for each item */
+}
+
+.retry-button {
+    display: inline-block;
+    background-color: peru;
+    color: lightblue;
+    padding: 10px 20px;
+    border-radius: 5px;
+    margin: 20px 0;
+    text-decoration: none; /* Remove underline from link */
+}
+
+.retry-button:hover {
+    background-color: #03375a;
+}
+
+.score-section, .comments-section {
+    width: 100%; /* Ensure these sections take full width of the container */
+    margin-top: 20px;
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+}
+
+h3 {
+    color: #333;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        width: 95%; /* Slightly wider on smaller screens */
+    }
+    h1, h2 {
+        font-size: smaller; /* Smaller text on small devices */
+    }
+}
+
+
+/* Styling for input fields */
+input[type="text"], input[type="password"] {
+    width: 100%; /* Full width */
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Styling for the submit button */
+input[type="submit"] {
+    background-color: #4CAF50; /* Green background */
+    color: white; /* White text */
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer; /* Pointer cursor on hover */
+    width: 100%; /* Full width */
+}
+
+input[type="submit"]:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+.score-section, .comments-section { /* Specific sections might need different handling */
+    background-color: #f4f4f4; /* Lighter background for these sections */
+    color: #333; /* Darker text for readability */
+    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+}
+

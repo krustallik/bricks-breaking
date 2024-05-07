@@ -10,7 +10,7 @@ public class Board {
     private int end_index;
     private boolean shiftLeft = true;
     private int points = 0;
-    private int magicWand = 1;
+    private int magicWand = 5;
     private GameState state = GameState.PLAYING;
 
     public int getMagicWand() {
@@ -76,6 +76,9 @@ public class Board {
                 board[row][col] = new Brick(color);
             }
         }
+
+        end_index = columnCount-1;
+        start_index=0;
     }
 
     //function which remove group of bricks on players turn and if is needed to move bricks

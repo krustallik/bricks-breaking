@@ -4,6 +4,7 @@ import org.springframework.web.bind.annotation.*;
 import sk.tuke.gamestudio.entity.Score;
 import sk.tuke.gamestudio.service.ScoreService;
 
+import javax.validation.Valid;
 import java.util.List;
 
 @RestController
@@ -15,7 +16,7 @@ public class ScoreServiceRest {
         this.scoreService = scoreService;
     }
     @GetMapping("/{game}")
-    public List<Score> getTopScores(@PathVariable String game) {
+    public List<Score> getTopScores(@PathVariable @Valid String game) {
         return scoreService.getTopScores(game);
     }
 

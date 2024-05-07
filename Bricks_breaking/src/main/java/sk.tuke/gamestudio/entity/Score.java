@@ -3,6 +3,7 @@ package sk.tuke.gamestudio.entity;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.Id;
+import javax.validation.constraints.Min;
 import java.util.Date;
 
 @Entity
@@ -13,7 +14,7 @@ public class Score {
     private String player;
 
     private String game;
-
+    @Min(0)
     private int points;
 
     private Date playedAt;

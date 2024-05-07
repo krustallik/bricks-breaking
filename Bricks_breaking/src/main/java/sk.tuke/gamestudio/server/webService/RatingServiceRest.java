@@ -4,7 +4,9 @@ import org.springframework.web.bind.annotation.*;
 import sk.tuke.gamestudio.entity.Rating;
 import sk.tuke.gamestudio.service.RatingService;
 
-    @RestController
+import javax.validation.Valid;
+
+@RestController
     @RequestMapping("/api/rating")
     public class RatingServiceRest {
         private final RatingService ratingService;
@@ -14,7 +16,7 @@ import sk.tuke.gamestudio.service.RatingService;
         }
 
         @PostMapping
-        public void setRating(@RequestBody Rating rating) {
+        public void setRating(@RequestBody @Valid Rating rating) {
             ratingService.setRating(rating);
         }
 
