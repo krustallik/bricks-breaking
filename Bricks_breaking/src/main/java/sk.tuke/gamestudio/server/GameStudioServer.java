@@ -35,7 +35,7 @@ public class GameStudioServer {
         return new RatingServiceJPA();
     }
     @Bean
-    UserService userService(){
+    public UserService userService(){
         return new UserServiceJPA();
     }
 }
