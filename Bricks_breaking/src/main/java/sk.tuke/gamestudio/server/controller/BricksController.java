@@ -47,6 +47,10 @@ public class BricksController {
 
     private Board board = new Board(12,12);
 
+
+    private int columns = board.getColumnCount();
+    private double cellWidth = 100.0 / columns;
+    // Calculate the width of one cell in percentage terms
     @RequestMapping
     public String BricksBreaking(@RequestParam(required = false) Integer row, @RequestParam(required = false) Integer column,Model model,HttpSession session) {
         if (lostFunction(model, session)) return gameOver(finalScore, model);
@@ -124,16 +128,10 @@ public class BricksController {
 
     public String getHtmlBoard() {
         StringBuilder sb = new StringBuilder();
-        int columns = board.getColumnCount();
-        // Each cell takes up an equal portion of the table width, which is set to 25% of the screen
-        double cellWidth = 100.0 / columns;  // Calculate the width of one cell in percentage terms
+
 
         // Add styles to ensure the table layout is as expected
-        sb.append("<style>\n");
-        sb.append("table { width: 25%; margin: auto; border-collapse: collapse; }\n"); // Table takes up 25% of screen width
-        sb.append("td { width: " + cellWidth + "%; padding: 0; }\n"); // Cell width is dynamic and based on the number of columns
-        sb.append("img { width: 100%; height: auto; }\n"); // Image fills the cell, maintaining aspect ratio
-        sb.append("</style>\n");
+
 
 
         sb.append("<table style='border: 3px solid black;'>\n"); // Start of table

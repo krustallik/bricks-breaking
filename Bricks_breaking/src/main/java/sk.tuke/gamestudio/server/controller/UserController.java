@@ -1,11 +1,13 @@
 package sk.tuke.gamestudio.server.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.context.WebApplicationContext;
 import sk.tuke.gamestudio.entity.Comment;
 import sk.tuke.gamestudio.entity.Rating;
 import sk.tuke.gamestudio.entity.User;
@@ -19,6 +21,7 @@ import java.util.Date;
 
 @Controller
 @RequestMapping("/")
+@Scope(WebApplicationContext.SCOPE_SESSION)
 public class UserController {
     @Autowired
     private ScoreService scoreService;
@@ -45,7 +48,13 @@ public class UserController {
         }
         session.setAttribute("userLogin", login);
         // Set user as logged in
-        return "redirect:/BricksBreaking";  // Redirect to game on success
+        return "/BricksBreaking";  // Redirect to game on success
+    }
+
+    @RequestMapping("/logout")
+    public String logout(HttpSession session) {
+        session.invalidate();  // This will remove the session data, effectively logging out the user
+        return "redirect:/";  // Redirect to login page or wherever you see fit
     }
 
     @RequestMapping("/addComment")

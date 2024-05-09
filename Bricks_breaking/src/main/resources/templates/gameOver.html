@@ -2,6 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game Over - BricksBreaking</title>
     <link rel="stylesheet" href="/css/stylesheet.css"/>
 </head>
@@ -11,6 +12,7 @@
     <h1>Game Over!</h1>
     <h2>Your final score: <span th:text="${finalScore}"></span></h2>
     <a href="/BricksBreaking/new" class="retry-button">Try Again</a>
+    <a href="/logout" class="logout-button">Log Out</a>
 
     <!-- Comment Form -->
     <form action="/addComment" method="post">

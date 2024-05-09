@@ -18,6 +18,7 @@ body {
     justify-content: center;
     min-height: 100vh;
     margin: 0;
+    padding: 10px; /* Added padding for better spacing on smaller screens */
 }
 
 h1, h2, h3, a, li ,span  { /* Apply white color to all headings, links, and list items */
@@ -26,6 +27,7 @@ h1, h2, h3, a, li ,span  { /* Apply white color to all headings, links, and list
 
 
 h1 {
+    text-align: center;
     font-family: Arial, "Arial CE", "Helvetica CE", sans-serif;
     font-size:  28px;
     font-weight: bold;
@@ -35,6 +37,7 @@ h1 {
 }
 
 h2 {
+    text-align: center;
     font-family: Arial, "Arial CE", "Helvetica CE", sans-serif;
     font-size:  16px;
     font-weight: bold;
@@ -55,27 +58,9 @@ a:link:hover, a:visited:hover  {
     text-decoration : underline;
 }
 
-table {
-    border-collapse: collapse;
-    border: none;
-}
 
-td {
-    padding: 0;
-}
 
-.container {
-    background-color: var(--container-bg);
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    width: 90%;
-    max-width: 600px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+
 
 
 ul {
@@ -103,53 +88,92 @@ li {
     background-color: #03375a;
 }
 
-.score-section, .comments-section {
-    width: 100%; /* Ensure these sections take full width of the container */
-    margin-top: 20px;
-    background-color: #ffffff;
-    padding: 15px;
-    border-radius: 5px;
-    box-shadow: 0 0 5px rgba(0,0,0,0.05);
+.container, .score-section, .comments-section {
+    max-width: 550px; /* Maximum width */
+    width: 100%; /* Full width */
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px; /* Spacing between sections */
+}
+.container{
+    max-width: 600px
+}
+
+form{
+    max-width: 550px;
 }
 
 h3 {
+    text-align: center;
     color: #333;
     font-size: 14px;
 }
 
+table {
+    width: 40%; /* Prispôsobte podľa potreby, môže byť pevná hodnota ako 800px alebo percentuálna */
+    table-layout: fixed; /* Dôležité pre zachovanie šírky buniek */
+    border-collapse: collapse;
+    margin: auto; /* Vycentrovanie tabuľky */
+}
+
+td {
+    width: calc(100% / 12); /* Príklad pre 12 buniek na riadok, upravte podľa vášho počtu stĺpcov */
+    min-height: 50px; /* Minimálna výška pre bunky */
+    background-color: var(--body-bg-color); /* Konzistentné pozadie */
+    vertical-align: middle; /* Vertikálne zarovnanie obsahu na stred */
+}
+
+tr {
+    height: 50px; /* Fixná výška pre každý riadok */
+}
+
+
+/* Responzívne úpravy pre tablety */
 @media (max-width: 768px) {
-    .container {
-        width: 95%; /* Slightly wider on smaller screens */
+    table {
+        width: 80%; /* širšia tabuľka na tabletových zariadeniach */
     }
-    h1, h2 {
-        font-size: smaller; /* Smaller text on small devices */
+
+    td {
+        height: 40px; /* nižšie bunky pre lepšie zobrazenie */
+    }
+}
+
+/* Responzívne úpravy pre mobilné telefóny */
+@media (max-width: 480px) {
+    .container, .score-section, .comments-section{
+        max-width: 400px;
+    }
+    table {
+        width: 90%; /* maximalizuje šírku tabuľky na mobiloch */
+    }
+
+    td {
+        height: 30px; /* ešte nižšie bunky pre malé obrazovky */
     }
 }
 
 
-/* Styling for input fields */
-input[type="text"], input[type="password"] {
+
+
+input[type="text"], input[type="password"], input[type="submit"], input[type="number"], button {
     width: 100%; /* Full width */
-    padding: 10px;
-    margin-top: 8px;
-    margin-bottom: 20px;
+    padding: 12px 20px;
+    margin: 8px 0;
     border: 1px solid #ccc;
     border-radius: 4px;
+    box-shadow: none; /* Removing any box-shadow */
 }
 
-/* Styling for the submit button */
-input[type="submit"] {
-    background-color: #4CAF50; /* Green background */
-    color: white; /* White text */
-    padding: 12px 20px;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer; /* Pointer cursor on hover */
-    width: 100%; /* Full width */
+input[type="submit"], button {
+    background-color: var(--button-bg);
+    color: var(--text-color);
 }
 
-input[type="submit"]:hover {
-    background-color: #45a049; /* Darker green on hover */
+input[type="submit"]:hover, button:hover {
+    background-color: var(--button-bg-hover);
 }
 
 .score-section, .comments-section { /* Specific sections might need different handling */
