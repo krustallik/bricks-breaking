@@ -3,25 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gamestudio</title>
-    <link rel="stylesheet" href="/css/stylesheet.css"/>
+    <title>Bricks Breaking</title>
+    <link rel="stylesheet" th:href="@{/css/stylesheet.css}"/>
 </head>
 <body>
+<main class="page-shell">
+    <header class="masthead">
+        <div>
+            <p class="eyebrow">A colour-matching puzzle</p>
+            <h1>Bricks Breaking</h1>
+            <p class="game-intro">Clear connected groups of bricks and keep your magic wands for the tricky moves.</p>
+        </div>
+        <nav class="masthead-actions" aria-label="Game actions">
+            <a class="button" th:href="@{/BricksBreaking/new}">New game</a>
+            <a class="button button-secondary" th:href="@{/logout}">Log out</a>
+        </nav>
+    </header>
 
-<h1>BricksBreaking</h1>
-<a href="/BricksBreaking/new">New game</a><br>
-<div th:if="${gameLost}">
-    <h2>You lose with score: <span th:text="${finalScore}"></span></h2>
-    <a href="/BricksBreaking/new">Play Again</a>
-</div>
-
-<div style='text-align: center; margin: 20px;'>
-    <h2>Magic Wands Left: <span th:text="${magicWands}"></span></h2>
-    <h2>Score: <span th:text="${score}"></span></h2>
-    <a href="/logout" class="logout-button">Log Out</a>
-</div>
-
-<span th:utext="${@bricksController.getHtmlBoard()}"></span>
-
+    <section class="panel game-panel" aria-label="Game board">
+        <div class="stats" aria-label="Game status">
+            <div class="stat"><span class="stat-label">Score</span><strong class="stat-value" th:text="${score}">0</strong></div>
+            <div class="stat"><span class="stat-label">Magic wands left</span><strong class="stat-value" th:text="${magicWands}">0</strong></div>
+        </div>
+        <div class="board-wrap"><span th:utext="${@bricksController.getHtmlBoard()}"></span></div>
+        <p class="board-help">Select a brick to clear its connected group. A lone brick uses one magic wand.</p>
+        <div class="notice" th:if="${gameLost}">
+            <strong>Game over.</strong> Final score: <span th:text="${finalScore}"></span>
+            <a th:href="@{/BricksBreaking/new}">Play again</a>
+        </div>
+    </section>
+</main>
 </body>
 </html>

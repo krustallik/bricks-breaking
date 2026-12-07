@@ -3,33 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Over - BricksBreaking</title>
-    <link rel="stylesheet" href="/css/stylesheet.css"/>
+    <title>Game over | Bricks Breaking</title>
+    <link rel="stylesheet" th:href="@{/css/stylesheet.css}"/>
 </head>
 <body>
 
-<div class="container">
-    <h1>Game Over!</h1>
-    <h2>Your final score: <span th:text="${finalScore}"></span></h2>
-    <a href="/BricksBreaking/new" class="retry-button">Try Again</a>
-    <a href="/logout" class="logout-button">Log Out</a>
+<main class="page-shell">
+<section class="panel">
+    <p class="eyebrow">Bricks Breaking</p>
+    <h1>Game over</h1>
+    <p>Your final score: <strong class="stat-value" th:text="${finalScore}"></strong></p>
+    <div class="masthead-actions"><a th:href="@{/BricksBreaking/new}" class="button">Try again</a><a th:href="@{/logout}" class="button button-secondary">Log out</a></div>
 
     <!-- Comment Form -->
-    <form action="/addComment" method="post">
-        <input type="text" name="commentText" placeholder="Enter your comment" required>
+    <form class="form-stack" action="/addComment" method="post">
+        <label>Leave a comment<input type="text" name="commentText" placeholder="Enter your comment" required></label>
         <input type="hidden" name="game" value="BricksBreaking">
         <button type="submit">Submit Comment</button>
     </form>
 
     <!-- Rating Form -->
-    <form action="/addRating" method="post">
-        <input type="number" name="rating" min="1" max="5" placeholder="Rate 1-5" required/>
+    <form class="form-stack" action="/addRating" method="post">
+        <label>Rate this game (1–5)<input type="number" name="rating" min="1" max="5" placeholder="1 to 5" required></label>
         <input type="hidden" name="game" value="BricksBreaking"/>
         <button type="submit">Submit Rating</button>
     </form>
 
     <div class="score-section">
-        <h2>Top Scores</h2>
+        <h2>Top scores</h2>
         <ul>
             <li th:each="score : ${topScores}">
                 <span th:text="${score.player}"></span>: <span th:text="${score.points}"></span>
@@ -38,7 +39,7 @@
     </div>
 
     <div class="comments-section">
-        <h2>Recent Comments</h2>
+        <h2>Recent comments</h2>
         <ul>
             <li th:each="comment : ${lastComments}">
                 <span th:text="${comment.player}"></span>: <span th:text="${comment.comment}"></span>
@@ -46,8 +47,9 @@
         </ul>
     </div>
 
-    <h3>Game Rating: <span th:text="${averageRating}"></span> / 5</h3>
-</div>
+    <p class="rating">Game rating: <strong th:text="${averageRating}"></strong> / 5</p>
+</section>
+</main>
 
 </body>
 </html>

@@ -3,19 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gamestudio</title>
-    <link rel="stylesheet" href="/css/stylesheet.css"/>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <title>Sign in | Bricks Breaking</title>
+    <link rel="stylesheet" th:href="@{/css/stylesheet.css}"/>
 
 </head>
 <body>
 
-<h1>Enter your login and password if you already have account or create new one with entering data</h1>
-
-<form action="/login">
-    Login: <input type ="text" name="login"><br>
-    password: <input type ="password" name="password"><br>
-    <input type="submit" value="Log In">
-</form>
+<main class="page-shell">
+    <section class="panel" style="max-width: 520px; margin: 6vh auto;">
+        <p class="eyebrow">GameStudio</p>
+        <h1>Log in or create an account</h1>
+        <p>Enter your existing login to continue. A new login creates an account automatically.</p>
+        <form class="form-stack" action="/login" method="post">
+            <label>Login<input type="text" name="login" autocomplete="username" required></label>
+            <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+            <input type="submit" value="Log in">
+        </form>
+    </section>
+</main>
 </body>
 </html>

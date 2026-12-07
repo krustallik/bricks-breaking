@@ -32,7 +32,7 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @RequestMapping("/login")
+    @RequestMapping(value = "/login", method = RequestMethod.POST)
     public String login(@RequestParam String login, @RequestParam String password, HttpSession session) {
 
         User user = userService.findUserByLogin(login);

@@ -134,14 +134,14 @@ public class BricksController {
 
 
 
-        sb.append("<table style='border: 3px solid black;'>\n"); // Start of table
+        sb.append("<table class='game-board' aria-label='Bricks Breaking board'>\n");
 
         for (int row = 0; row < board.getRowCount(); row++) {
             sb.append("<tr>\n"); // Start of row
             for (int col = 0; col < columns; col++) {
                 sb.append("<td>\n");
 
-                sb.append("<a href='/BricksBreaking?row=" + row + "&column=" + col + "'>\n");
+                sb.append("<a href='/BricksBreaking?row=" + row + "&amp;column=" + col + "' aria-label='Select row " + (row + 1) + ", column " + (col + 1) + "'>\n");
 
                 sb.append(getStyleForBrick(row, col)); // Add style or image based on brick state and color
                 sb.append("</a>\n");
@@ -157,18 +157,18 @@ public class BricksController {
 
     private String getStyleForBrick(int row, int col) {
         if (board.getBrick(row, col).getBrickState() == BrickState.BROKEN) {
-            return "<div style='width:100%; height:auto; background-color:var(--body-bg-color);'></div>";  // Apply background color
+            return "<span class='empty-tile' aria-hidden='true'></span>";
         } else {
             // Choose background image based on brick color
             switch (board.getBrick(row, col).getColor()) {
                 case RED:
-                    return "<img src='/images/BricksBreaking/red_square.png' style='width:100%;height:auto;'>";
+                    return "<img src='/images/BricksBreaking/red_square.png' alt='Red brick'>";
                 case YELLOW:
-                    return "<img src='/images/BricksBreaking/yellow_square.png' style='width:100%;height:auto;'>";
+                    return "<img src='/images/BricksBreaking/yellow_square.png' alt='Yellow brick'>";
                 case BLUE:
-                    return "<img src='/images/BricksBreaking/blue_square.png' style='width:100%;height:auto;'>";
+                    return "<img src='/images/BricksBreaking/blue_square.png' alt='Blue brick'>";
                 default:
-                    return "<div style='width:100%; height:auto; background-color:var(--body-bg-color);'></div>";
+                    return "<span class='empty-tile' aria-hidden='true'></span>";
             }
         }
     }
